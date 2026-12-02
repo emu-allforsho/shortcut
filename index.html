@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>SNS保存ショートカット</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+</svg>
+
+<div class="wrap">
+<header>
+  <h1>SNS保存<em>ショートカット</em></h1>
+  <p class="lead">InstagramやX、YouTubeなどの画像・動画を保存するために作ったショートカットをまとめています。使っているスマホを選んで、使いたいものを開いてください。</p>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <div class="seg" role="tablist" data-active="p-iphone">
+    <span class="seg-ind" aria-hidden="true"></span>
+    <button class="tab" role="tab" id="tab-iphone" aria-controls="p-iphone" aria-selected="true">iPhone</button>
+    <button class="tab" role="tab" id="tab-android" aria-controls="p-android" aria-selected="false">Android</button>
+  </div>
+</div>
+
+
+<!-- ================= iPhone ================= -->
+<section id="p-iphone" class="os-iphone" role="tabpanel" aria-labelledby="tab-iphone">
+  <h2><span class="os"><span class="dot"></span>iPhone</span> のショートカット</h2>
+  <p>使うアプリは主に <b>Scriptable</b> と <b>a-Shell mini</b> の2つです。ショートカット名を変えると動かなくなるものがあるので、追加したらそのままの名前で使ってください。</p>
+  <p>Instagram・X・YouTube・TikTok の保存を4つとも使う人は、いちばん下の<a href="#sns-all">「SNS保存」</a>で共有シートを1つにまとめられます。</p>
+
+  <!-- ===== Instagram ===== -->
+  <div class="svc" id="instagram">
+  <h3 class="svc-title">Instagram</h3>
+
+  <!-- Instagram 保存 -->
+  <article class="card" id="ig-save">
+    <button class="card-head" type="button">
+      <span class="s-title">Instagram 保存</span>
+      <span class="s-desc">投稿・リール・ストーリーを共有するだけで最高画質で保存します。</span>
+      <span class="chips"><span class="chip">Scriptable</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>Instagram が配信している最高画質で保存します。</li>
+        <li>ファイル名は「アカウント名_日時」です。</li>
+        <li>リールは動画とサムネイルの両方を保存します。</li>
+        <li>投稿・リールのキャプションは、写真アプリの情報（ⓘ）に入ります。リールは動画にキャプションを入れられないので、サムネイル側に入ります。</li>
+        <li>ストーリーは「1つだけ」か「全部」かを選んで保存できます。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>App Store で <b>Scriptable</b>（無料）をインストールし、一度開きます。<span class="skip">ほかの Instagram・TikTok 用にすでに入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li><code>IGdl.js</code> をダウンロードし、ファイルアプリで長押しして <b>Scriptable</b> フォルダへ移動します。<span class="skip">「Instagram 選択保存」で入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="IGdl.js" download="IGdl.js"><svg class="i"><use href="#i-dl"/></svg>IGdl.js をダウンロード</a></div></li>
+        <li>Scriptable で「IGdl」をタップし、「Instagramにログイン」を選びます。ログインできたら画面を閉じます。<span class="skip">「Instagram 選択保存」で済ませていれば不要です。</span>
+          <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div>ここでログインしたアカウントでストーリーを見るので、足跡が付きます。</div></div>
+          <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>ログインには閲覧用のアカウントを使ってください。</b><br>普段使っているアカウントではなく、保存用に作ったサブアカウントをおすすめします。短い時間にたくさん保存するなど大量にアクセスすると、Instagram 側でアカウントにロック（一時的な制限）がかかることがあります。</div></div></li>
+        <li>次のリンクからショートカットを追加します。フォルダを選ぶ画面が出たら、青文字の <b>Scriptable</b> をタップし、iCloud 内の Scriptable フォルダを開いて「ショートカットを追加」を押します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/853b1f3243a14f35b11462c32a2f537b" target="_blank" rel="noopener">ショートカット「Instagram保存」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに Scriptable・写真・フォルダへのアクセス許可を聞かれるので、すべて「常に許可」か「許可」を選びます。</li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>iCloud Drive をオンにしてください。</b> 画像の受け渡しに iCloud Drive の Scriptable フォルダを使うので、オフだと保存できません。</div></div>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="m8.87 6.133l5.863-1.938c3.3-1.09 4.95-1.636 5.825-.76c.875.874.33 2.524-.761 5.825l-1.937 5.862c-1.236 3.74-1.854 5.61-2.98 5.838a2 2 0 0 1-.725.013c-1.136-.19-1.842-2.037-3.253-5.732c-.27-.703-.404-1.055-.645-1.328a2 2 0 0 0-.178-.178c-.273-.241-.624-.376-1.328-.644c-3.695-1.412-5.542-2.118-5.732-3.254c-.04-.24-.035-.486.013-.724c.228-1.126 2.098-1.744 5.838-2.98m3.93 5.054l2.698-2.698"/></svg></span>
+            <span class="flow-label">飛行機マーク</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">シェア</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>Instagram保存</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>投稿・リール・ストーリー</b>どれも同じ手順で保存できます</figcaption>
+      </figure>
+      <p>Instagram の共有メニューからショートカットを選びます。共有メニューの下の方に出てきます。見当たらないときは「アクションを編集」から追加してください。</p>
+      <p>ストーリーのときだけ、上に「このストーリーだけ / 全部」の選択肢が出ます。「全部」はアプリに表示されているストーリーをすべて保存します。</p>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div>Instagram は100件を超えるストーリーを表示しません。24時間で100件以上投稿されるときは、アプリに表示されているうちに保存してください。</div></div>
+
+      <h3>注意</h3>
+      <ul>
+        <li>アプリで見えなくなった古いストーリーは保存できないことがあります。見えているうちに保存してください。</li>
+        <li>件数が多いと時間がかかります。ストーリーを全部保存するときは10枚ずつ処理するので、終わるまで画面を閉じずに待ってください。</li>
+        <li>Instagram の仕様が変わると使えなくなることがあります。そのときは修正版をお知らせします。</li>
+      </ul>
+    </div>
+  </div></div></article>
+
+  <!-- Instagram 選択 -->
+  <article class="card" id="ig-select">
+    <button class="card-head" type="button">
+      <span class="s-title">Instagram 選択保存</span>
+      <span class="s-desc">ストーリーや投稿の中から、保存したい写真・動画だけを選んで保存します。</span>
+      <span class="chips"><span class="chip">Scriptable</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <p>上の「Instagram保存」と併用するのがおすすめです。</p>
+      <ul>
+        <li>投稿やストーリーを全部、リールを保存するとき → 「Instagram保存」</li>
+        <li>ストーリーや投稿の一部だけ保存したいとき → この「Instagram選択保存」</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>App Store で <b>Scriptable</b>（無料）をインストールし、一度開きます。<span class="skip">ほかの Instagram・TikTok 用にすでに入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li><code>IGdl.js</code> をダウンロードし、ファイルアプリで長押しして <b>Scriptable</b> フォルダへ移動します。<span class="skip">「Instagram 保存」で入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="IGdl.js" download="IGdl.js"><svg class="i"><use href="#i-dl"/></svg>IGdl.js をダウンロード</a></div></li>
+        <li>Scriptable で「IGdl」をタップし、「Instagramにログイン」を選びます。ログインできたら画面を閉じます。<span class="skip">「Instagram 保存」で済ませていれば不要です。</span>
+          <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div>ここでログインしたアカウントでストーリーを見るので、足跡が付きます。</div></div>
+          <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>ログインには閲覧用のアカウントを使ってください。</b><br>普段使っているアカウントではなく、保存用に作ったサブアカウントをおすすめします。短い時間にたくさん保存するなど大量にアクセスすると、Instagram 側でアカウントにロック（一時的な制限）がかかることがあります。</div></div></li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/63f18cae06b545cf8c593e3645cfff6e" target="_blank" rel="noopener">ショートカット「Instagram選択保存」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>iCloud Drive をオンにしてください。</b> 画像の受け渡しに iCloud Drive の Scriptable フォルダを使うので、オフだと保存できません。</div></div>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="m8.87 6.133l5.863-1.938c3.3-1.09 4.95-1.636 5.825-.76c.875.874.33 2.524-.761 5.825l-1.937 5.862c-1.236 3.74-1.854 5.61-2.98 5.838a2 2 0 0 1-.725.013c-1.136-.19-1.842-2.037-3.253-5.732c-.27-.703-.404-1.055-.645-1.328a2 2 0 0 0-.178-.178c-.273-.241-.624-.376-1.328-.644c-3.695-1.412-5.542-2.118-5.732-3.254c-.04-.24-.035-.486.013-.724c.228-1.126 2.098-1.744 5.838-2.98m3.93 5.054l2.698-2.698"/></svg></span>
+            <span class="flow-label">飛行機マーク</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">シェア</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>Instagram選択保存</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>投稿・ストーリー</b>、どちらも同じ手順で保存できます</figcaption>
+      </figure>
+      <ol class="steps">
+        <li>上の図のとおり、共有からショートカット「Instagram選択保存」を起動します。</li>
+        <li>画面の上に「<b>全部選択して開く</b>」「<b>選択せず開く</b>」の2つが出るので、どちらかを選ぶと一覧が開きます。</li>
+        <li>保存したいものにチェックを入れて、右上の <b>✓（チェックマーク）</b> を押すと保存されます。</li>
+      </ol>
+      <figure class="shot"><img src="sample.jpeg" alt="選択画面の例。写真のサムネイルが並び、動画の位置には「🎬 3 動画」と表示されている" width="1206" height="1169" loading="lazy"></figure>
+      <p>通常投稿に動画が入っているときは、サムネの隣に「🎬動画」と出るので、動画を保存するときはそちらにチェックを入れてください。</p>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>一覧が出ないとき</b><br>枚数の多いストーリーは、メモリ不足で一覧が出ないことがあります（スクリプトの不具合ではありません）。もう一度共有から試しても出ないときは、ストーリーのリンクをコピーし、ショートカットアプリで「Instagram選択保存」を開いて右下の ▶︎ で実行してください。保存中にエラーで止まったときも同じ方法で試せます。</div></div>
+    </div>
+  </div></div></article>
+
+  <!-- Instagram 画像化 -->
+  <article class="card" id="ig-image">
+    <button class="card-head" type="button">
+      <span class="s-title">Instagram 画像化</span>
+      <span class="s-desc">投稿をキャプションまで入った1枚の画像にして保存します。</span>
+      <span class="chips"><span class="chip">Scriptable</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>長いキャプションもスクショをつなぎ合わせずに1枚の画像で保存できます。</li>
+        <li>画像の投稿は1枚目、リールはサムネイルを使います。</li>
+        <li>「フォロワーの○○さんがいいねしました」の表示は入りません。</li>
+        <li>ファイル名は「アカウント名_投稿日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>App Store で <b>Scriptable</b>（無料）をインストールし、一度開きます。<span class="skip">ほかの Instagram・TikTok 用にすでに入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li><code>Instagram画像化.js</code> をダウンロードし、ファイルアプリで長押しして <b>Scriptable</b> フォルダへ移動します。
+          <div class="btns"><a class="btn" href="Instagram画像化.js" download="Instagram画像化.js"><svg class="i"><use href="#i-dl"/></svg>Instagram画像化.js をダウンロード</a></div></li>
+        <li>Scriptable で「Instagram画像化」をタップし、「Instagramにログイン」を選びます。ログインできたら画面を閉じます。
+          <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div>日時や楽曲などの情報を取るのに、このログインが必要です。「IGdl」でログインしていても、こちらでも別にログインしてください。</div></div>
+          <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>ログインには閲覧用のアカウントを使ってください。</b><br>普段使っているアカウントではなく、保存用に作ったサブアカウントをおすすめします。短い時間にたくさん保存するなど大量にアクセスすると、Instagram 側でアカウントにロック（一時的な制限）がかかることがあります。</div></div></li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/d7252f40205f42abb08b4610b1c6cd15" target="_blank" rel="noopener">ショートカット「Instagram画像化」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに Scriptable・写真へのアクセス許可を聞かれるので、すべて「常に許可」か「許可」を選びます。</li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="m8.87 6.133l5.863-1.938c3.3-1.09 4.95-1.636 5.825-.76c.875.874.33 2.524-.761 5.825l-1.937 5.862c-1.236 3.74-1.854 5.61-2.98 5.838a2 2 0 0 1-.725.013c-1.136-.19-1.842-2.037-3.253-5.732c-.27-.703-.404-1.055-.645-1.328a2 2 0 0 0-.178-.178c-.273-.241-.624-.376-1.328-.644c-3.695-1.412-5.542-2.118-5.732-3.254c-.04-.24-.035-.486.013-.724c.228-1.126 2.098-1.744 5.838-2.98m3.93 5.054l2.698-2.698"/></svg></span>
+            <span class="flow-label">飛行機マーク</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">シェア</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>Instagram画像化</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>投稿・リール</b>どちらも同じ手順で保存できます</figcaption>
+      </figure>
+      <p>共有メニューの下の方に出てきます。見当たらないときは「アクションを編集」から追加してください。</p>
+
+      <h3>見た目を変える</h3>
+      <p>Scriptable で「Instagram画像化」を開き、いちばん上の数字や文字を書き換えると、保存される画像の見た目を変えられます。</p>
+      <ul>
+        <li><code>THEME = "light"</code> を <code>"dark"</code> にすると、ダークモードの見た目で保存します。</li>
+        <li><code>FONT_SIZE = 12.5</code> の数字で、キャプションの文字の大きさを変えられます。</li>
+      </ul>
+    </div>
+  </div></div></article>
+  </div><!-- /Instagram -->
+
+  <!-- ===== X ===== -->
+  <div class="svc" id="x">
+  <h3 class="svc-title">X（Twitter）</h3>
+
+  <!-- X 動画保存 -->
+  <article class="card" id="x-video">
+    <button class="card-head" type="button">
+      <span class="s-title">X 動画保存</span>
+      <span class="s-desc">ポストの動画を共有するだけで最高画質で保存します。</span>
+      <span class="chips"><span class="chip">ショートカットのみ</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>共有から選ぶだけで写真アプリに保存します。</li>
+        <li>いちばん高い画質を自動で選んで保存します。</li>
+        <li>1つのポストに動画が複数あってもまとめて保存します。</li>
+        <li>ファイル名は「アカウント名_投稿日時」（日本時間）です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/e537575c386f4ece946b9dd4939bf3df" target="_blank" rel="noopener">ショートカット「X動画保存」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに写真へのアクセス許可を聞かれるので、すべて「常に許可」か「許可」を選びます。</li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">シェアボタン</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon circle"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">共有する</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>X動画保存</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption>動画が複数あっても、<b>まとめて保存</b>できます<br>※ 動画がないポストでは、ショートカットは動きません</figcaption>
+      </figure>
+
+      <h3>保存できないポスト</h3>
+      <ul>
+        <li>鍵アカウントのポスト</li>
+        <li>削除されたポスト、凍結されたアカウントのポスト</li>
+        <li>画像だけ・テキストだけのポスト</li>
+        <li>引用ポストの引用元にある動画（引用元のポストを開いて共有すれば保存できます）</li>
+        <li>YouTube など外部リンクの動画、ライブ配信、スペース</li>
+      </ul>
+
+      <h3>注意</h3>
+      <ul>
+        <li>保存したポストの ID（URL の数字の部分）が FxTwitter に送られます。X のログイン情報やパスワードは送られません。</li>
+        <li>再アップロードや二次配布（切り抜き投稿、加工しての公開、販売など）はしないでください。公式アカウントの動画は、特に権利者の方針に従ってください。</li>
+        <li>X の利用規約や、投稿者・権利者のルールを守って使ってください。</li>
+      </ul>
+    </div>
+  </div></div></article>
+
+  <!-- X ポスト画像化 -->
+  <article class="card" id="x-image">
+    <button class="card-head" type="button">
+      <span class="s-title">X ポスト画像化</span>
+      <span class="s-desc">ポストを、アプリの見た目そっくりの1枚の画像にして保存します。</span>
+      <span class="chips"><span class="chip">Scriptable</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>長いポストもスクショをつなぎ合わせずに1枚の画像で保存できます。</li>
+        <li>画像・動画が1つなら元の比率のまま複数あるときはアプリと同じように分けて並べます。</li>
+        <li>リプ欄の会話もまとめて1枚にできます。投稿者の連投だけでなく、ほかの人の返信も含めてつながります。</li>
+        <li>ファイル名は「アカウント名_日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>App Store で <b>Scriptable</b>（無料）をインストールし、一度開きます。<span class="skip">ほかの Instagram・TikTok 用にすでに入れていれば不要です。</span>
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li><code>X画像化.js</code> をダウンロードし、ファイルアプリで長押しして <b>Scriptable</b> フォルダへ移動します。
+          <div class="btns"><a class="btn" href="X画像化.js" download="X画像化.js"><svg class="i"><use href="#i-dl"/></svg>X画像化.js をダウンロード</a></div></li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/f6f33a7a2b7b45f1aa5e40598d50c687" target="_blank" rel="noopener">ショートカット「Xポスト画像化」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに Scriptable・写真へのアクセス許可を聞かれるので、すべて「常に許可」か「許可」を選びます。</li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">シェアボタン</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon circle"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">共有する</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>Xポスト画像化</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>1件のポスト・リプ欄</b>、どちらも同じ手順で保存できます</figcaption>
+      </figure>
+      <p>共有メニューの下の方に出てきます。見当たらないときは「アクションを編集」から追加してください。</p>
+
+      <h3>リプ欄をまとめて保存する</h3>
+      <p>保存したいリプ欄の<b>いちばん下のポスト</b>で、共有ボタンを押します。上のポストは、ほかの人の返信も含めて自動でつながり、1枚になります（最大25件）。途中のポストで押すと、そこから上だけが保存されます。</p>
+
+      <h3>見た目を変える</h3>
+      <p>Scriptable で「X画像化」を開き、いちばん上の数字や文字を書き換えると、保存される画像の見た目を変えられます。</p>
+      <ul>
+        <li><code>THEME = "light"</code> を <code>"dark"</code> にすると、ダークモードの見た目で保存します。</li>
+        <li><code>TEXT_SIZE = 0.93</code> の数字で、文字の大きさを変えられます。</li>
+      </ul>
+
+      <h3>うまくいかないとき</h3>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>途中で止まる・何も起きないとき</b><br>画像の多いポストや長いスレッドでは、ショートカットアプリで「Xポスト画像化」を開き、「Run X画像化」の「&gt;」を開いて「<b>Run In App</b>」をオンにしてください。</div></div>
+
+      <h3>注意</h3>
+      <ul>
+        <li>鍵アカウントや削除されたポストは取得できません。スレッドの途中にあると、そこで止まります。</li>
+        <li>とても長いスレッドは、画像の大きさの上限があるため、自動で解像度を下げて保存します。</li>
+        <li>リンクのカードは、アクセスを断るサイトやログインが必要なページでは出ず、URL のまま表示されます。画像・動画・引用があるポストにはカードは付きません。</li>
+        <li>いいねなどの数は、保存した時点のものです。リポスト済みの色など、自分の状態は反映されません。</li>
+        <li>ポストの情報は FxTwitter から取得しています。X や FxTwitter の仕様が変わると、使えなくなることがあります。</li>
+      </ul>
+    </div>
+  </div></div></article>
+  </div><!-- /X -->
+
+  <!-- ===== YouTube ===== -->
+  <div class="svc" id="youtube">
+  <h3 class="svc-title">YouTube</h3>
+
+  <!-- YouTube 保存 -->
+  <article class="card" id="yt-save">
+    <button class="card-head" type="button">
+      <span class="s-title">YouTube 保存</span>
+      <span class="s-desc">通常の動画・ショート動画を共有するだけで最高画質でサムネと一緒に保存します。</span>
+      <span class="chips"><span class="chip">a-Shell mini</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>通常の動画・ショート動画を最高画質でサムネと一緒に保存します。</li>
+        <li>ファイル名は「チャンネル名_投稿日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>App Store で <b>a-Shell mini</b>（無料）をインストールします。
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/a-shell-mini/id1543537943" target="_blank" rel="noopener">a-Shell mini（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>a-Shell mini を開き、次のコマンドを貼り付けて実行します（yt-dlp のインストール）。<code>[Documents]$</code> と表示されたら完了です。
+          <div class="code"><pre>pip install yt-dlp</pre></div></li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/801f3568e7504cd6bb694d1d57505a29" target="_blank" rel="noopener">ショートカット「YouTube」を追加<svg class="i"><use href="#i-ext"/></svg></a></div>
+          <p>追加するときにフォルダを聞かれるので、次のように選びます。</p>
+          <ol>
+            <li>「ショートカットを設定」をタップします。</li>
+            <li>フォルダの青文字「a-Shell」をタップします。</li>
+            <li>検索欄に「a-shell」と入力し、黄色い「mini」アイコンのフォルダを選びます。</li>
+            <li>右上の「開く」→「次へ」をタップします。</li>
+            <li>2回同じ質問が出るので同じ手順で選びます。</li>
+            <li>最後に「ショートカットを追加」で完了です。</li>
+          </ol>
+          <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>フォルダが空でも大丈夫です。</b>「フォルダが空です」と出ても、そのまま「開く」を押して進めてください。</div></div>
+          <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div>通常版の「a-Shell」ではなく、<b>「a-Shell mini」</b>のフォルダを選んでください。アイコンに「mini」と書かれたフォルダが正解です（フォルダ名が「a-Shell mini」と表示される端末もあります）。フォルダが正しく選ばれていないと保存できません。</div></div></li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M13.5 4.5 21 12l-7.5 7.5v-4c-4.6 0-8 1.4-10.5 4.5.4-6.5 4.3-10.8 10.5-11.5Z"/></svg></span>
+            <span class="flow-label">共有</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="6" cy="12" r="1.6"/><circle class="fill" cx="12" cy="12" r="1.6"/><circle class="fill" cx="18" cy="12" r="1.6"/></svg></span>
+            <span class="flow-label">その他</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>YouTube</span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>通常の動画・ショート</b>どちらも同じ手順で保存できます</figcaption>
+      </figure>
+      <p>ショートカットを押すと a-Shell mini が自動で開きます。<code>[~group]$</code> と出るまで、閉じずに待ってください。<code>[~group]$</code> が出たら、数秒で動画が写真アプリに保存されます（サムネイルはショートカットを押した時点で保存済みです）。</p>
+      <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>「100%」や「.mp4」が出ても、まだ途中です。</b>閉じたり、ほかのアプリに切り替えたりすると保存されません。</div></div>
+      <ul>
+        <li>短い動画・ショートはすぐ終わります。</li>
+        <li>4K など高画質の動画は画質の変換があるので数分かかることがあります。</li>
+      </ul>
+
+      <h3>注意</h3>
+      <ul>
+        <li>ライブ配信中の動画、メンバー限定・年齢制限・一部の限定公開などログインが必要な動画は保存できません。</li>
+        <li>配信が終わった直後のアーカイブはYouTube 側の処理が終わるまで正しく保存できないことがあります。数時間あけてから試してください。</li>
+        <li>YouTube や iOS の仕様が変わると使えなくなることがあります。</li>
+      </ul>
+    </div>
+  </div></div></article>
+  </div><!-- /YouTube -->
+
+  <!-- ===== TikTok ===== -->
+  <div class="svc" id="tiktok">
+  <h3 class="svc-title">TikTok</h3>
+
+  <!-- TikTok 保存 -->
+  <article class="card" id="tt-save">
+    <button class="card-head" type="button">
+      <span class="s-title">TikTok 保存</span>
+      <span class="s-desc">TikTok の動画・写真をロゴなしの最高画質で保存します。</span>
+      <span class="chips"><span class="chip">Scriptable（サムネありのみ）</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>ロゴなしの最高画質で保存します。</li>
+        <li>動画の投稿は音楽ありで、写真だけの投稿は音楽なしで保存します。</li>
+        <li>ファイル名は「アカウント名_投稿日時」です。</li>
+      </ul>
+      <p>ショートカットは2種類あります。サムネを保存するかしないかで選んでください。</p>
+
+      <h3>準備：TikTok（サムネなし）</h3>
+      <ol class="steps">
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/de9a10cad3a24314a8bde9f4106c27a5" target="_blank" rel="noopener">ショートカット「TikTok」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに写真へのアクセス許可を聞かれるので、「常に許可」か「許可」を選びます。</li>
+      </ol>
+
+      <h3>準備：TikTok サムネあり</h3>
+      <ol class="steps">
+        <li>App Store で <b>Scriptable</b>（無料）をインストールし、一度開きます。Instagram 用にすでに入れていれば不要です。
+          <div class="btns"><a class="btn" href="https://apps.apple.com/jp/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable（App Store）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li><code>TTcover.js</code> をダウンロードし、ファイルアプリで長押しして <b>Scriptable</b> フォルダへ移動します。
+          <div class="btns"><a class="btn" href="TTcover.js" download="TTcover.js"><svg class="i"><use href="#i-dl"/></svg>TTcover.js をダウンロード</a></div></li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/d0266ac363de49479a9ab655d29343f3" target="_blank" rel="noopener">ショートカット「TikTok サムネあり」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>初めて保存するときに写真へのアクセス許可を聞かれるので、すべて「常に許可」か「許可」を選びます。</li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M13.5 4.5 21 12l-7.5 7.5v-4c-4.6 0-8 1.4-10.5 4.5.4-6.5 4.3-10.8 10.5-11.5Z"/></svg></span>
+            <span class="flow-label">シェア</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-icon dots"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="fill" cx="6" cy="12" r="1.6"/><circle class="fill" cx="12" cy="12" r="1.6"/><circle class="fill" cx="18" cy="12" r="1.6"/></svg></span>
+            <span class="flow-label">もっと見る</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-pills"><span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>TikTok</span><span class="flow-or">または</span><span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>TikTok サムネあり</span></span>
+            <span class="flow-label">を押す</span></li>
+        </ol>
+        <figcaption><b>サムネあり</b>を選ぶと、動画と一緒に表紙画像も保存できます</figcaption>
+      </figure>
+      <p>②の「もっと見る」は、シェア画面のアプリのアイコンが並んだ列を左にスライドすると、いちばん最後に出てきます。</p>
+
+      <h3>注意</h3>
+      <ul>
+        <li>非公開アカウント、削除された投稿、年齢制限のある投稿などは保存できないことがあります。</li>
+        <li>「サムネあり」で表紙画像だけ保存されないときはTikTok 側の仕様やアクセス制限の可能性があります。その場合も動画は保存されます。</li>
+        <li>動画・写真の取得には外部サービス「tikwm」を使っています。仕様変更や混雑で、予告なく使えなくなることがあります。</li>
+        <li>短い時間に続けて実行するとエラーになることがあります。そのときは少し時間をおいてから試してください。</li>
+      </ul>
+    </div>
+  </div></div></article>
+  </div><!-- /TikTok -->
+
+  <!-- ===== まとめて使う ===== -->
+  <div class="svc" id="all">
+  <h3 class="svc-title">まとめて使う</h3>
+
+  <!-- SNS保存 -->
+  <article class="card" id="sns-all">
+    <button class="card-head" type="button">
+      <span class="s-title">SNS保存</span>
+      <span class="s-desc">Instagram・X・YouTube・TikTok の保存を共有シートの「SNS保存」1つにまとめます。</span>
+      <span class="chips"><span class="chip">4つのショートカットが必要</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>共有したリンクを見て、どのアプリのものかを自動で判別し、それぞれの保存ショートカットを実行します。</li>
+        <li>共有シートに4つ並んでいたショートカットが「SNS保存」1つになるので、探しやすくなります。</li>
+      </ul>
+
+      <h3>必要なショートカット</h3>
+      <p>SNS保存は、次の4つを中で呼び出して動きます。</p>
+      <ul>
+        <li><a href="#ig-save">Instagram 保存</a></li>
+        <li><a href="#x-video">X 動画保存</a></li>
+        <li><a href="#yt-save">YouTube 保存</a></li>
+        <li><a href="#tt-save">TikTok 保存</a>（「TikTok サムネあり」）</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li>上の4つのショートカットを、それぞれのカードの手順で入れておきます。</li>
+        <li>次のリンクからショートカットを追加します。
+          <div class="btns"><a class="btn" href="https://www.icloud.com/shortcuts/e4a23bdda41d46d1a3e378cb1602f63f" target="_blank" rel="noopener">ショートカット「SNS保存」を追加<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>ショートカットアプリで、4つのショートカットの「共有シートに表示」をオフにします。それぞれのショートカットを開き、「ⓘ（詳細）」から切り替えられます。
+          <span class="skip">オフにしなくても動きますが、共有シートに同じものが並んで分かりにくくなります。</span></li>
+      </ol>
+
+      <h3>使い方</h3>
+      <figure class="flow" aria-label="保存のしかた">
+        <ol class="flow-row">
+          <li class="flow-step"><span class="flow-no">1</span>
+            <span class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1m-2-4l-3-3l-3 3m3-3v10"/></svg></span>
+            <span class="flow-label">共有</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">2</span>
+            <span class="flow-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 12.6 3.5 8.4a1 1 0 0 1 0-1.8L12 2.4l8.5 4.2a1 1 0 0 1 0 1.8Z"/><path class="fill" d="M5.2 11.1 3.5 12a1 1 0 0 0 0 1.8l8.5 4.2 8.5-4.2a1 1 0 0 0 0-1.8l-1.7-.9L12 14.4Z"/></svg>SNS保存</span>
+            <span class="flow-label">を押す</span></li>
+          <li class="flow-arrow" aria-hidden="true">➜</li>
+          <li class="flow-step"><span class="flow-no">3</span>
+            <span class="flow-icon circle"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.5"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="flow-label">自動で保存</span></li>
+        </ol>
+        <figcaption><b>Instagram・X・YouTube・TikTok</b>、どれも同じ手順で保存できます</figcaption>
+      </figure>
+      <p>共有のしかたは、それぞれのアプリのカードの「使い方」と同じです。最後に選ぶショートカットが「SNS保存」になります。</p>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>「Instagram 選択保存」「Instagram 画像化」「X ポスト画像化」は対象外です</b><br>これまでどおり、それぞれのショートカットを共有シートから選んでください。共有シートの表示もオンのままにしておきます。</div></div>
+
+      <h3>TikTok をサムネなしで保存したいとき</h3>
+      <p>SNS保存は、最初は「TikTok サムネあり」を使うようになっています。サムネイルがいらないときは、ショートカットアプリで「SNS保存」を開いて編集し、「TikTok サムネあり」を実行する部分を「TikTok」に変えてください。このときは「TikTok サムネあり」の代わりに「TikTok」を入れておきます。</p>
+    </div>
+  </div></div></article>
+  </div><!-- /まとめて使う -->
+</section>
+
+<!-- ================= Android ================= -->
+<section id="p-android" class="os-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+  <h2><span class="os"><span class="dot"></span>Android</span> のショートカット</h2>
+  <p>Androidは各アプリの <b>「共有 → Termux」</b> を押すだけで保存できます。どのアプリも同じ仕組み（Termux）で動きます。</p>
+
+  <!-- ===== 共通：Termux ===== -->
+  <div class="svc" id="a-common">
+  <h3 class="svc-title">最初に：Termux の準備</h3>
+  <div class="common-wrap" id="a-base">
+  <p class="common-lead">どのアプリを使う場合も必要です。最初に1回だけやってください。</p>
+  <div class="common">
+    <ol class="steps">
+      <li><b>Termux</b> を入れます（Playストア版でOK）。
+        <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.termux" target="_blank" rel="noopener">Termux（Google Play）<svg class="i"><use href="#i-ext"/></svg></a></div>
+        <span class="skip">Playストア版で動かないときは、下の「F-Droid版で入れる」を見てください。</span></li>
+      <li>Termux を開いて、次を貼り付けて Enter で実行します（保存先へのアクセスを許可します）。
+        <div class="code"><pre>termux-setup-storage</pre></div></li>
+    </ol>
+    <p>このあと、使いたいアプリのカードを開いて「準備」に進んでください。</p>
+  </div></div>
+
+  <article class="card" id="fdroid">
+    <button class="card-head" type="button">
+      <span class="s-title">F-Droid版で入れる</span>
+      <span class="s-desc">Playストア版の Termux で動かないときに、F-Droid から入れる手順です。</span>
+      <span class="chips"><span class="chip">Termux（F-Droid）</span><span class="chip">Termux:API</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <p>上の「Termux の準備」の代わりに、こちらの手順で入れます。</p>
+      <h3>アプリを入れる</h3>
+      <p>次の2つを、どちらも F-Droid のページから入れます。Termux:API はホーム画面にアイコンが出ない機種もありますが、入れるだけで大丈夫です。</p>
+      <div class="btns">
+        <a class="btn" href="https://f-droid.org/ja/packages/com.termux/" target="_blank" rel="noopener">Termux（F-Droid）<svg class="i"><use href="#i-ext"/></svg></a>
+        <a class="btn" href="https://f-droid.org/ja/packages/com.termux.api/" target="_blank" rel="noopener">Termux:API（F-Droid）<svg class="i"><use href="#i-ext"/></svg></a>
+      </div>
+      <ol class="steps">
+        <li>上のページを開きます。ページ上の大きな「F-Droid をダウンロード」ボタンは <b>押さない</b> でください（アプリストア本体です）。</li>
+        <li>下にスクロールして「パッケージ」の欄から、<b>「推奨版」</b> の <b>「APK をダウンロード」</b> を押します。いちばん上が beta のときは推奨版を選びます。「有害なファイルの可能性があります」と出たら「ダウンロード」を押します（Playストア以外のアプリには必ず出る文です）。</li>
+        <li>ダウンロードしたファイルを開いてインストールします。開くアプリを聞かれたら <b>「パッケージインストーラ」</b> を選びます。Playプロテクトの警告などが出たら「詳細」から「インストールする」を選びます。「この提供元のアプリをインストールできません」と出たら、設定で使っているブラウザに「この提供元のアプリを許可」をオンにして戻ります。</li>
+        <li>Termux:API も同じように入れます（「提案」と書かれた版が最新です）。</li>
+        <li>設定 › アプリ › Termux ›「他のアプリの上に重ねて表示」をオンにします。これをしないと、共有しても Termux が開かず「Termux requires "Display over other apps" permission…」というお知らせだけが出ます。機種によっては「フローティング表示」という名前です。</li>
+        <li>設定 › アプリ › Termux › バッテリー を「制限なし」にします。</li>
+      </ol>
+      <h3>Termux の準備</h3>
+      <p>次のコマンドを<b>1つずつ</b> Termux に貼り付けて、そのたびに <b>Enter</b> を押します。前のコマンドが終わってから次に進んでください。</p>
+      <ol class="steps">
+        <li>パッケージを更新します（2分ほどかかります）。<div class="code"><pre>yes | pkg upgrade -y</pre></div></li>
+        <li>ストレージを許可します。<div class="code"><pre>termux-setup-storage</pre></div></li>
+      </ol>
+      <p>このあと、使いたいアプリのカードを開いて「準備」に進んでください。各アプリのセットアップは、F-Droid版では3分ほどかかることがあります。</p>
+    </div>
+  </div></div></article>
+  </div><!-- /共通 -->
+
+  <!-- ===== Instagram ===== -->
+  <div class="svc" id="a-instagram">
+  <h3 class="svc-title">Instagram</h3>
+
+  <article class="card" id="a-igsave">
+    <button class="card-head" type="button">
+      <span class="s-title">Instagram 保存</span>
+      <span class="s-desc">投稿・リール・複数枚投稿・ストーリー・ハイライトを共有するだけで保存します。</span>
+      <span class="chips"><span class="chip">Termux</span><span class="chip">Firefox</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>投稿・リール・複数枚投稿・ストーリー・ハイライトを保存します。</li>
+        <li>ファイル名は「アカウント名_投稿日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li>Firefox をインストールして開きます（デフォルトのブラウザにする必要はありません）。
+          <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener">Firefox（Google Play）<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>Firefox で次のページを開き、「Firefox に追加」で拡張機能 Cookie-Editor を入れます。
+          <div class="btns"><a class="btn" href="https://addons.mozilla.org/ja/firefox/addon/cookie-editor/" target="_blank" rel="noopener">Cookie-Editor<svg class="i"><use href="#i-ext"/></svg></a></div></li>
+        <li>Firefox で Instagram を開いてログインします。
+          <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>ログインには閲覧用のアカウントを使ってください。</b><br>普段使っているアカウントではなく、保存用に作ったサブアカウントをおすすめします。短い時間にたくさん保存するなど大量にアクセスすると、Instagram 側でアカウントにロック（一時的な制限）がかかることがあります。</div></div></li>
+        <li><code>igsave-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="igsave-setup.sh" download="igsave-setup.sh"><svg class="i"><use href="#i-dl"/></svg>igsave-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash igsave-setup.sh</pre></div>
+          1分ほど待つと「Cookie:」で止まります。</li>
+        <li>Firefox で開いた Instagram で 右上の︙ → 拡張機能 → Cookie-Editor → 右下の Export → Header String を押すと、Cookie がコピーされます。</li>
+        <li>Termux に戻って「Cookie:」の後ろに貼り付け、Enter を押します。数十秒でセットアップ完了です。</li>
+      </ol>
+      <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div>Firefox でログインした Instagram はログアウトしないでください。Cookie が変わって保存できなくなります。<br>Cookie は Instagram のパスワードのようなものです。人に教えないでください。Termux に入力した内容は外部に送られず、スマホの中だけに保存されます。</div></div>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>Instagram で保存したいものを開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて保存が進み、終わると「完了」と出ます。</li>
+      </ol>
+      <p>ストーリー・ハイライトを共有したときは次のメニューになります。<b>1</b> は共有した1件だけ、<b>2</b> はその人の今あるストーリー（またはハイライト）を全部、古い順に保存します。</p>
+      <div class="code"><pre>ストーリーの保存方法を選んでください
+  1: 共有したものだけ
+  2: 全部
+番号（Enterで1）:</pre></div>
+      <p>途中で一部が失敗したときは、もう一度同じものを共有すると、まだ保存していないものだけを保存します。</p>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>「Instagram画像化」と両方入れているとき</b><br>投稿やリールを共有すると、最初に次のメニューが出ます。数字を入れて Enter を押します（何も入れずに Enter なら「1: 保存」）。</div></div>
+            <div class="code"><pre>━━━━ Instagram ━━━━
+  1: 保存（画像・動画）
+  2: 画像化（投稿をカード画像に）
+  3: 両方
+番号（Enterで1）:</pre></div>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>「回数制限（429）」</td><td>短時間に保存しすぎています。30分〜数時間待ってから試してください。続けて試すほど長引きます</td></tr>
+        <tr><td>「ログインが無効です」</td><td><code>igsave --login</code> で Cookie を登録し直す</td></tr>
+        <tr><td>「本人確認を求められています」</td><td>ブラウザで Instagram を開き、確認を済ませてから再度試す</td></tr>
+        <tr><td>ストーリー「全部」が取れない</td><td>24時間の期限切れの可能性。共有した1件だけは保存されます</td></tr>
+        <tr><td>ストーリー「全部」が急に失敗する</td><td><code>pip install -U gallery-dl</code> で更新してから試す</td></tr>
+        <tr><td>一部のファイルだけ失敗した</td><td>同じものをもう一度共有すると、残りだけ保存します</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+
+  <article class="card" id="a-igcard">
+    <button class="card-head" type="button">
+      <span class="s-title">Instagram 画像化</span>
+      <span class="s-desc">投稿をアプリの見た目そっくりの1枚の画像（カード）にして保存します。</span>
+      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>投稿をアプリの見た目そっくりの1枚の画像（カード）にして保存します。</li>
+        <li>ストーリーやプロフィールは画像化できません。投稿とリールが対象です。</li>
+        <li>ファイル名は「アカウント名_投稿日時_card.jpg」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li><code>igcard-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="igcard-setup.sh" download="igcard-setup.sh"><svg class="i"><use href="#i-dl"/></svg>igcard-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。日本語フォントがない機種では、フォント（約10MB）のダウンロードも行います。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash igcard-setup.sh</pre></div></li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>ログインについて</b><br>画像化だけならログインなしでも使えます。ただし、楽曲・日時を入れたいときや、非公開の投稿を画像化したいときは、「Instagram 保存」のセットアップ（Cookie の登録）も済ませてください。<br>ログインには閲覧用のアカウントを使ってください。大量にアクセスすると、アカウントにロック（一時的な制限）がかかることがあります。</div></div>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>Instagram で画像化したい投稿を開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて画像化が進み、終わると「完了」と出ます。</li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>「Instagram 保存」と両方入れているとき</b><br>投稿やリールを共有すると、最初に次のメニューが出ます。数字を入れて Enter を押します（何も入れずに Enter なら「1: 保存」）。「2: 画像化」か「3: 両方」を選んでください。</div></div>
+            <div class="code"><pre>━━━━ Instagram ━━━━
+  1: 保存（画像・動画）
+  2: 画像化（投稿をカード画像に）
+  3: 両方
+番号（Enterで1）:</pre></div>
+
+      <h3>画像化カードの設定を変える（必要なときだけ）</h3>
+      <p><code>~/.igsave/card.json</code> を作ると、いつもの見た目を変えられます。元に戻すときは <code>rm ~/.igsave/card.json</code> で消します。</p>
+      <div class="tbl"><table>
+        <tr><th>項目</th><th>内容</th><th>最初の値</th></tr>
+        <tr><td><code>THEME</code></td><td><code>"light"</code> または <code>"dark"</code></td><td><code>"light"</code></td></tr>
+        <tr><td><code>FORMAT</code></td><td><code>"jpg"</code> または <code>"png"</code></td><td><code>"jpg"</code></td></tr>
+        <tr><td><code>WEIGHT</code> / <code>WEIGHT_BOLD</code></td><td>文字の太さ</td><td><code>400</code> / <code>700</code></td></tr>
+      </table></div>
+      <p>例：ダークモードにする</p>
+      <div class="code"><pre>echo '{"THEME":"dark"}' &gt; ~/.igsave/card.json</pre></div>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>「投稿データを取得できませんでした」</td><td>非公開・削除済み・埋め込み不可の投稿の可能性があります。非公開の投稿は「Instagram 保存」のセットアップ（Cookie の登録）をすると画像化できます</td></tr>
+        <tr><td>「投稿のURLではありません」</td><td>ストーリーやプロフィールは画像化できません。投稿かリールを共有してください</td></tr>
+        <tr><td>「日本語フォントが見つかりません」</td><td>セットアップ（手順③）をもう一度実行してください</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+  </div><!-- /Instagram -->
+
+  <!-- ===== X ===== -->
+  <div class="svc" id="a-x">
+  <h3 class="svc-title">X（Twitter）</h3>
+
+  <article class="card" id="a-xsave">
+    <button class="card-head" type="button">
+      <span class="s-title">X 保存</span>
+      <span class="s-desc">ポストの画像・動画・GIF を共有するだけで保存します。</span>
+      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>ポストの画像・動画・GIF を保存します。ログインは要りません。</li>
+        <li>ファイル名は「アカウント名_投稿日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li><code>xsave-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="xsave-setup.sh" download="xsave-setup.sh"><svg class="i"><use href="#i-dl"/></svg>xsave-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash xsave-setup.sh</pre></div></li>
+      </ol>
+      <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>「X 画像化」と両方使うときは、X 保存 → X 画像化 の順にセットアップしてください。</b><br>画像化のあとに保存をセットアップすると、共有したときのメニューが消えて、画像化が使えなくなります。そうなったときは、もう一度 <code>bash xcard-setup.sh</code> を実行すると直ります。</div></div>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>X で保存したいものを開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて保存が進み、終わると「完了」と出ます。</li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>「X 画像化」と両方入れているとき</b><br>ポストを共有すると、最初に次のメニューが出ます。数字を入れて Enter を押します（何も入れずに Enter なら「1: 保存」）。</div></div>
+      <div class="code"><pre>━━━━ X ━━━━
+  1: 保存（画像・動画）
+  2: 画像化（ポストをカード画像に）
+  3: 両方
+番号（Enterで1）:</pre></div>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>保存できない</td><td>削除済み・鍵アカウント・センシティブ設定のポストは保存できません</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+
+  <!-- X 画像化 -->
+  <article class="card" id="a-xcard">
+    <button class="card-head" type="button">
+      <span class="s-title">X 画像化</span>
+      <span class="s-desc">ポストをアプリの見た目そっくりの1枚の画像（カード）にして保存します。</span>
+      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>ポストをアプリの見た目そっくりの1枚の画像（カード）にして保存します。ログインは要りません。</li>
+        <li>返信でつながったスレッドは、さかのぼって1枚にまとめます（最大25件）。</li>
+        <li>引用ポストやリンクのカードも一緒に入ります。</li>
+        <li>ファイル名は「アカウント名_投稿日時_card.jpg」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li><code>xcard-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="xcard-setup.sh" download="xcard-setup.sh"><svg class="i"><use href="#i-dl"/></svg>xcard-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。日本語フォントがない機種では、フォント（約10MB）のダウンロードも行います。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash xcard-setup.sh</pre></div></li>
+      </ol>
+      <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>「X 保存」と両方使うときは、X 保存 → X 画像化 の順にセットアップしてください。</b><br>画像化のあとに保存をセットアップすると、共有したときのメニューが消えて、画像化が使えなくなります。そうなったときは、もう一度ここの手順③を実行すると直ります。</div></div>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>X で画像化したいポストを開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて画像化が進み終わると「完了」と出ます。</li>
+      </ol>
+      <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>「X 保存」と両方入れているとき</b><br>ポストを共有すると、最初に次のメニューが出ます。数字を入れて Enter を押します（何も入れずに Enter なら「1: 保存」）。「2: 画像化」か「3: 両方」を選んでください。</div></div>
+      <div class="code"><pre>━━━━ X ━━━━
+  1: 保存（画像・動画）
+  2: 画像化（ポストをカード画像に）
+  3: 両方
+番号（Enterで1）:</pre></div>
+      <ul>
+        <li><code>--dark</code> … ダークモードで作る</li>
+        <li><code>--single</code> … スレッドをまとめず、そのポスト1件だけにする</li>
+        <li><code>--png</code> … JPG ではなく PNG で保存する</li>
+      </ul>
+
+      <h3>画像化カードの設定を変える（必要なときだけ）</h3>
+      <p><code>~/.xsave/card.json</code> を作ると、いつもの見た目を変えられます。元に戻すときは <code>rm ~/.xsave/card.json</code> で消します。</p>
+      <div class="tbl"><table>
+        <tr><th>項目</th><th>内容</th><th>最初の値</th></tr>
+        <tr><td><code>THEME</code></td><td><code>"light"</code> または <code>"dark"</code></td><td><code>"light"</code></td></tr>
+        <tr><td><code>THREAD</code></td><td>スレッドを1枚にまとめるか（<code>true</code> / <code>false</code>）</td><td><code>true</code></td></tr>
+        <tr><td><code>FORMAT</code></td><td><code>"jpg"</code> または <code>"png"</code></td><td><code>"jpg"</code></td></tr>
+        <tr><td><code>WEIGHT</code> / <code>WEIGHT_BOLD</code></td><td>文字の太さ</td><td><code>400</code> / <code>700</code></td></tr>
+      </table></div>
+      <p>例：ダークモードにする</p>
+      <div class="code"><pre>echo '{"THEME":"dark"}' &gt; ~/.xsave/card.json</pre></div>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>「ポストを取得できませんでした」</td><td>削除済み・鍵アカウント・センシティブ設定のポストは画像化できません</td></tr>
+        <tr><td>「日本語フォントが見つかりません」</td><td>セットアップ（手順③）をもう一度実行してください</td></tr>
+        <tr><td>共有してもメニューが出ず、保存だけされる</td><td>X 保存をあとからセットアップした可能性があります。手順③をもう一度実行してください</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+  </div><!-- /X -->
+
+  <!-- ===== YouTube ===== -->
+  <div class="svc" id="a-youtube">
+  <h3 class="svc-title">YouTube</h3>
+
+  <article class="card" id="a-yt">
+    <button class="card-head" type="button">
+      <span class="s-title">YouTube 保存</span>
+      <span class="s-desc">動画・ショート・ライブ（配信中も）を最高画質でサムネと一緒に保存します。</span>
+      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>動画・ショート・ライブ（配信中も）を最高画質で保存します。ログインは要りません。</li>
+        <li>サムネイルも一緒に保存します。</li>
+        <li>ファイル名は「チャンネル名_投稿日時_動画タイトル」です（ショートはタイトルなし）。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li><code>ytsave-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="ytsave-setup.sh" download="ytsave-setup.sh"><svg class="i"><use href="#i-dl"/></svg>ytsave-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash ytsave-setup.sh</pre></div></li>
+      </ol>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>YouTube で保存したいものを開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて保存が進み、終わると「完了」と出ます。</li>
+      </ol>
+
+      <h3>ライブ配信を保存するとき</h3>
+      <div class="note danger"><svg class="i"><use href="#i-warn"/></svg><div><b>配信が始まったら、すぐに保存を始めてください。</b><br>配信中のライブを共有すると、配信の最初から録画します。時間が経ってからだとエラーになりやすくなります。</div></div>
+      <ul>
+        <li>録画中は <b>Termux を終了させないでください</b>。画面を消したり、ほかのアプリを使うのは大丈夫です。</li>
+        <li>設定 › アプリ › Termux › バッテリー を「制限なし」にしておいてください。</li>
+        <li>まだ始まっていない配信は保存できません。始まってからもう一度共有してください。</li>
+        <li>メンバー限定の配信は保存できません。</li>
+      </ul>
+
+      <h3>2K/4Kの動画がおかしいとき</h3>
+      <p>変換にスマホのハードウェアを使うため、機種によっては映像が途切れたり、下に緑の線が入ったりします。そのときは次を実行すると、変換せず VP9 形式の mp4 で保存します（iPhoneや一部の編集アプリでは再生できないことがあります）。</p>
+      <div class="code"><pre>ytsave --hevc off</pre></div>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>急に失敗するようになった</td><td>サイト側が変わった可能性。<code>pip install -U yt-dlp yt-dlp-ejs</code> で更新してから試す</td></tr>
+        <tr><td>ライブ録画が途中で止まった</td><td>Termux を閉じていないか、バッテリー設定が「制限なし」か確認</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+  </div><!-- /YouTube -->
+
+  <!-- ===== TikTok ===== -->
+  <div class="svc" id="a-tiktok">
+  <h3 class="svc-title">TikTok</h3>
+
+  <article class="card" id="a-tt">
+    <button class="card-head" type="button">
+      <span class="s-title">TikTok 保存</span>
+      <span class="s-desc">動画と写真の投稿を最高画質でサムネと一緒に保存します。</span>
+      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
+    </button>
+    <div class="card-body"><div class="inner">
+    <div class="content">
+      <ul>
+        <li>動画と写真の投稿を保存します。ログインは要りません。</li>
+        <li>動画のサムネイルも一緒に保存します。</li>
+        <li>ファイル名は「アカウント名_投稿日時」です。</li>
+      </ul>
+
+      <h3>準備</h3>
+      <ol class="steps">
+        <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
+        <li><code>tiksave-setup.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="tiksave-setup.sh" download="tiksave-setup.sh"><svg class="i"><use href="#i-dl"/></svg>tiksave-setup.sh をダウンロード</a></div></li>
+        <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。
+          <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>cd ~/storage/downloads</pre></div>
+          <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
+          <div class="code"><pre>bash tiksave-setup.sh</pre></div></li>
+      </ol>
+
+      <h3>使い方</h3>
+      <ol class="steps">
+        <li>TikTok で保存したいものを開きます。</li>
+        <li><b>共有</b> → <b>Termux</b> を選びます（「リンクをコピー」ではなく、共有先の一覧から Termux を選びます）。</li>
+        <li>Termux が開いて保存が進み、終わると「完了」と出ます。</li>
+      </ol>
+
+      <h3>エラーが出るとき</h3>
+      <div class="tbl"><table>
+        <tr><th>症状</th><th>どうする</th></tr>
+        <tr><td>急に失敗するようになった</td><td>サイト側が変わった可能性。<code>pip install -U yt-dlp</code> で更新してから試す</td></tr>
+      </table></div>
+    </div>
+  </div></div></article>
+  </div><!-- /TikTok -->
+
+  <!-- ===== 困ったとき ===== -->
+  <div class="svc" id="a-help">
+  <h3 class="svc-title">困ったとき（どのアプリも共通）</h3>
+  <p class="common-lead">失敗したときは Termux に ❌ と理由が出て止まります。読んだら Enter で閉じてください。</p>
+  <div class="tbl"><table>
+    <tr><th>症状</th><th>どうする</th></tr>
+    <tr><td>共有先に Termux が出ない</td><td>共有メニューの「その他」や「編集」から Termux を探して追加</td></tr>
+    <tr><td>保存したのにギャラリーに出ない</td><td>少し待つか、ギャラリーアプリを開き直す</td></tr>
+    <tr><td>「対応していないURLです」</td><td>まだ対応していないか、そのアプリのセットアップをしていません。対応しているものが一覧で出ます</td></tr>
+    <tr><td><code>○○: command not found</code></td><td>そのアプリのセットアップがまだです。アプリのカードの「準備」をやり直してください</td></tr>
+  </table></div>
+  </div>
+</section>
+
+<footer>保存した写真・動画は個人で楽しむ範囲で使ってください。再投稿・転載・加工しての公開など、各サービスの利用規約や権利者の方針に反する使い方はしないでください。</footer>
+</div>
+<div class="toaster" aria-live="polite"><div class="toast" id="toast"><svg class="i"><use href="#i-check"/></svg><span id="toast-msg">コピーしました</span></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
