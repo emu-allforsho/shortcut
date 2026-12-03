@@ -24,7 +24,7 @@
 <div class="wrap">
 <header>
   <h1>SNS保存<em>ショートカット</em></h1>
-  <p class="lead">InstagramやX、YouTube、TikTokの画像・動画を保存するために作ったショートカットをまとめています。使っているスマホを選んで、使いたいものを開いてください。</p>
+  <p class="lead">InstagramやX、YouTubeなどの画像・動画を保存するために作ったショートカットをまとめています。使っているスマホを選んで、使いたいものを開いてください。</p>
 </header>
 
 <div class="toolbar" id="toolbar">
@@ -749,6 +749,13 @@
       </table></div>
       <p>例：ダークモードにする</p>
       <div class="code"><pre>echo '{"THEME":"dark"}' &gt; ~/.igsave/card.json</pre></div>
+      <p>2つ以上変えたいときは、<code>{ }</code> の中に <b>カンマ（<code>,</code>）で区切って</b> 並べて入れます。</p>
+      <p>例：ダークモードにして、PNG で保存する</p>
+      <div class="code"><pre>echo '{"THEME":"dark","FORMAT":"png"}' &gt; ~/.igsave/card.json</pre></div>
+      <ul>
+        <li>このコマンドは毎回ファイルを <b>上書き</b> します。設定を足したいときも、残したい項目をすべて一緒に書いてください。</li>
+        <li>文字（<code>"dark"</code> など）は <code>"</code> で囲み、数字（<code>700</code> など）は囲まずにそのまま書きます。</li>
+      </ul>
 
       <h3>エラーが出るとき</h3>
       <div class="tbl"><table>
@@ -872,6 +879,13 @@
       </table></div>
       <p>例：ダークモードにする</p>
       <div class="code"><pre>echo '{"THEME":"dark"}' &gt; ~/.xsave/card.json</pre></div>
+      <p>2つ以上変えたいときは、<code>{ }</code> の中に <b>カンマ（<code>,</code>）で区切って</b> 並べて入れます。</p>
+      <p>例：ダークモードにして、PNG で保存する</p>
+      <div class="code"><pre>echo '{"THEME":"dark","FORMAT":"png"}' &gt; ~/.xsave/card.json</pre></div>
+      <ul>
+        <li>このコマンドは毎回ファイルを <b>上書き</b> します。設定を足したいときも、残したい項目をすべて一緒に書いてください。</li>
+        <li>文字（<code>"dark"</code> など）は <code>"</code> で囲み、数字（<code>700</code> など）や <code>true</code> / <code>false</code> は囲まずにそのまま書きます。</li>
+      </ul>
 
       <h3>エラーが出るとき</h3>
       <div class="tbl"><table>
