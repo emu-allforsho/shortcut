@@ -18,6 +18,7 @@
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
 </svg>
 
@@ -25,6 +26,21 @@
 <header>
   <h1>SNS保存<em>ショートカット</em></h1>
   <p class="lead">InstagramやX、YouTubeなどの画像・動画を保存するために作ったショートカットをまとめています。使っているスマホを選んで、使いたいものを開いてください。</p>
+  <!-- お知らせ：新しいものを上に足す。表示は2件まで、3件目からは下の「過去のお知らせ」へ移す -->
+  <div class="news">
+    <p class="news-head"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>お知らせ</p>
+    <ul class="news-list">
+      <li><a href="#a-igcard"><span class="news-date">12/13</span><span class="news-text">Android「Instagram 画像化」を更新しました（不具合の修正）</span><svg class="i news-go" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+    </ul>
+    <!-- 3件以上になったら、次のコメントを外して古いものをここへ移す
+    <details class="news-old">
+      <summary>過去のお知らせ</summary>
+      <ul class="news-list">
+        <li><a href="#カードのid"><span class="news-date">日付</span><span class="news-text">内容</span><svg class="i news-go" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+      </ul>
+    </details>
+    -->
+  </div>
 </header>
 
 <div class="toolbar" id="toolbar">
@@ -702,11 +718,17 @@
     <button class="card-head" type="button">
       <span class="s-title">Instagram 画像化</span>
       <span class="s-desc">投稿をアプリの見た目そっくりの1枚の画像（カード）にして保存します。</span>
-      <span class="chips"><span class="chip">Termux</span></span>
+      <span class="chips"><span class="chip">Termux</span><span class="chip new">更新 12/13</span></span>
       <span class="chev"><svg class="i"><use href="#i-chev"/></svg></span>
     </button>
     <div class="card-body"><div class="inner">
     <div class="content">
+      <div class="note update"><svg class="i"><use href="#i-info"/></svg><div><b>12/13 更新（ver1.2）</b>
+        <ul>
+          <li>画像化できない投稿があった不具合を直しました。投稿の取得に失敗したときに、別の方法でも取りに行くようになりました。</li>
+        </ul>
+        <b>すでに使っている人</b>は、下の準備の②で <code>igcard-setup_ver1.2.sh</code> をダウンロードし、③をもう一度実行してください。設定（<code>card.json</code>）はそのまま使えます。</div></div>
+
       <ul>
         <li>投稿をアプリの見た目そっくりの1枚の画像（カード）にして保存します。</li>
         <li>ストーリーやプロフィールは画像化できません。投稿とリールが対象です。</li>
@@ -716,13 +738,13 @@
       <h3>準備</h3>
       <ol class="steps">
         <li><a href="#a-base">最初に：Termux の準備</a>を済ませておきます。</li>
-        <li><code>igcard-setup.sh</code> をダウンロードします。
-          <div class="btns"><a class="btn" href="igcard-setup.sh" download="igcard-setup.sh"><svg class="i"><use href="#i-dl"/></svg>igcard-setup.sh をダウンロード</a></div></li>
+        <li><code>igcard-setup_ver1.2.sh</code> をダウンロードします。
+          <div class="btns"><a class="btn" href="igcard-setup_ver1.2.sh" download="igcard-setup_ver1.2.sh"><svg class="i"><use href="#i-dl"/></svg>igcard-setup_ver1.2.sh をダウンロード</a></div></li>
         <li>Termux を開いて、次のコマンドを<b>1つずつ</b>実行します。日本語フォントがない機種では、フォント（約10MB）のダウンロードも行います。
           <p class="cmd-step"><span class="cmd-no">1</span>これを貼り付けて <b>Enter</b></p>
           <div class="code"><pre>cd ~/storage/downloads</pre></div>
           <p class="cmd-step"><span class="cmd-no">2</span>続けてこれを貼り付けて <b>Enter</b></p>
-          <div class="code"><pre>bash igcard-setup.sh</pre></div></li>
+          <div class="code"><pre>bash igcard-setup_ver1.2.sh</pre></div></li>
       </ol>
       <div class="note warn"><svg class="i"><use href="#i-info"/></svg><div><b>ログインについて</b><br>画像化だけならログインなしでも使えます。ただし、楽曲・日時を入れたいときや、非公開の投稿を画像化したいときは、「Instagram 保存」のセットアップ（Cookie の登録）も済ませてください。<br>ログインには閲覧用のアカウントを使ってください。大量にアクセスすると、アカウントにロック（一時的な制限）がかかることがあります。</div></div>
 
