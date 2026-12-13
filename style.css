@@ -1,41 +1,32 @@
-/* ================================================================
-   SNS保存ショートカット
-   1カラム（最大680px）。iPhone / Android の切り替えタブ、
-   サービスごとのまとまり、開閉できるカード、コピー用トースト。
-   ================================================================ */
-
-/* ---------- 基本 ---------- */
+/* 基本 */
 :root{
-  color-scheme:light;               /* 背景は白で固定（ダークモードなし） */
+  color-scheme:light;
 
-  /* ピンクの濃淡（この7色でサイト全体を作っています） */
-  --pink-50:#FFF5F8;                /* いちばん薄い背景：タブの台・図・表の見出し */
-  --pink-100:#FFE6EE;               /* 薄い背景：番号の丸・タブの件数・図の③ */
-  --pink-150:#F7E1E9;               /* 区切り線 */
-  --pink-200:#F5C8D7;               /* 濃い線：開いたカード・ボタンの枠 */
-  --pink-400:#E36A93;               /* 飾り：タイトル・矢印・点 */
-  --pink-600:#C43D72;               /* 文字にも使える濃さ：リンク・ボタン */
-  --pink-800:#9E2A55;               /* いちばん濃い：番号の数字・赤い注意の文字 */
+  --pink-50:#FFF5F8;
+  --pink-100:#FFE6EE;
+  --pink-150:#F7E1E9;
+  --pink-200:#F5C8D7;
+  --pink-400:#E36A93;
+  --pink-600:#C43D72;
+  --pink-800:#9E2A55;
 
   --bg:#fff;
   --surface:#fff;
   --subtle:var(--pink-50);
-  --fg:oklch(23% 0.02 330);         /* 文字の黒（変更なし） */
+  --fg:oklch(23% 0.02 330);
   --muted:oklch(50% 0.02 330);
   --line:var(--pink-150);
   --line-strong:var(--pink-200);
   --accent:var(--pink-400);
   --accent-strong:var(--pink-600);
   --accent-fg:#fff;
-  --code-bg:#2A1D24;                /* コマンドの枠：ピンクがかった黒 */
+  --code-bg:#2A1D24;
   --code-fg:#FBEAF0;
-  /* 注意の枠：ⓘ は黄色系、⚠ はピンク系にして見分けやすく */
   --warn-bg:#FFF8EC; --warn-fg:#7A5212; --warn-line:#F3DFB9;
   --danger-bg:#FFEEF3; --danger-fg:var(--pink-800); --danger-line:#F4B9CB;
   --ios:var(--pink-400); --android:var(--pink-600);
   --shadow:0 1px 2px oklch(45% 0.12 0 / .07), 0 8px 24px oklch(45% 0.12 0 / .07);
 
-  /* ヒラギノ角ゴは iPhone・Mac のみ。Windows はメイリオ、Android は端末の標準フォントで表示 */
   --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Meiryo","メイリオ",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --ease-out:cubic-bezier(.23,1,.32,1);
@@ -48,7 +39,6 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.75;
   -webkit-tap-highlight-color:transparent;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
-/* iPhone のノッチ部分も白で埋める */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:680px;margin:0 auto}
 img{max-width:100%}
@@ -62,7 +52,7 @@ ul li::marker{color:var(--muted)}
 code{font-family:var(--f-mono);font-size:.88em;background:var(--subtle);border:1px solid var(--line);padding:0 5px;border-radius:4px}
 .i{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- 見出し・ヘッダー ---------- */
+/* 見出し・ヘッダー */
 header{padding-block:48px 24px}
 h1{font-weight:900;font-size:clamp(24px,6vw,32px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 h1 em{font-style:normal;color:var(--accent)}
@@ -70,12 +60,11 @@ h1 em{font-style:normal;color:var(--accent)}
 h2{font-weight:700;font-size:19px;letter-spacing:-.01em;margin:32px 0 6px;text-wrap:balance}
 h3{font-weight:700;font-size:15px;margin:24px 0 6px}
 
-/* OS 見出しの色付きの点 */
 .os .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:.15em}
 .os-iphone .dot{background:var(--ios)}
 .os-android .dot{background:var(--android)}
 
-/* ---------- 上部に固定される iPhone / Android の切り替え ---------- */
+/* タブ */
 .toolbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;
   border-bottom:1px solid transparent;transition:border-color .2s}
 .toolbar.stuck{border-bottom-color:var(--line)}
@@ -87,17 +76,16 @@ h3{font-weight:700;font-size:15px;margin:24px 0 6px}
   border:0;background:none;color:var(--muted);cursor:pointer;border-radius:var(--r-md);transition:color .2s}
 .tab[aria-selected="true"]{color:var(--fg)}
 
-/* ---------- サービスごとのまとまり（Instagram / X / YouTube …） ---------- */
+/* サービスごとのまとまり */
 .svc{margin-top:28px}
 .svc-title{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 4px}
 .svc-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
-/* 共通の準備（Android の Termux の準備） */
 .common-wrap{scroll-margin-top:130px}
 .common-lead{color:var(--muted);font-size:13px;margin:0}
 .common{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:4px 18px 14px;margin-top:10px}
 
-/* ---------- カード（開閉） ---------- */
+/* カード */
 .card{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);scroll-margin-top:130px;transition:border-color .2s}
 .common-wrap+.card{margin-top:20px}
 .card[data-open]{border-color:var(--line-strong)}
@@ -116,27 +104,24 @@ h3{font-weight:700;font-size:15px;margin:24px 0 6px}
 .inner{overflow:hidden;min-width:0}
 .content{padding:4px 0 20px;margin:0 18px;border-top:1px solid var(--line);min-width:0}
 
-/* ---------- 番号付きの手順 ---------- */
+/* 番号付きの手順 */
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0}
 ol.steps>li{counter-increment:s;position:relative;padding-left:34px;margin:12px 0}
 ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
   font:500 12px var(--f-mono);background:var(--pink-100);border:1px solid var(--pink-200);color:var(--pink-800)}
-/* 手順の中の小さな番号リスト（YouTube のフォルダの選び方） */
 .content ol ol{margin:6px 0;padding-left:1.4em}
 .content ol ol li{margin:2px 0}
-/* すでに済んでいれば飛ばせる手順の一言 */
 .skip{display:block;font-size:12px;color:var(--muted);margin-top:2px}
-/* コマンドを1つずつ実行する手順のラベル */
 .cmd-step{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:12.5px}
 .cmd-no{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-strong);color:var(--accent-fg);font:700 11px/1 var(--f-mono);flex-shrink:0}
 
-/* ---------- 注意の枠 ---------- */
+/* 注意の枠 */
 .note{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-md);padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.65;border:1px solid}
 .note .i{margin-top:3px}
 .note.warn{background:var(--warn-bg);color:var(--warn-fg);border-color:var(--warn-line)}
 .note.danger{background:var(--danger-bg);color:var(--danger-fg);border-color:var(--danger-line)}
 
-/* ---------- ボタン ---------- */
+/* ボタン */
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:var(--r-md);font-weight:700;font-size:13px;line-height:1.3;
   text-decoration:none;border:1px solid var(--line-strong);color:var(--fg);background:var(--surface);cursor:pointer;
@@ -146,7 +131,7 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22
   .btn:hover{background:var(--subtle);border-color:var(--accent)}
 }
 
-/* ---------- コマンド（コピーボタン付き） ---------- */
+/* コマンド */
 .code{position:relative;margin:10px 0;min-width:0}
 .code pre{margin:0;background:var(--code-bg);color:var(--code-fg);font:12.5px/1.65 var(--f-mono);padding:12px 52px 12px 14px;border-radius:var(--r-md);overflow-x:auto;white-space:pre}
 .copy{position:absolute;top:7px;right:7px;width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-sm);
@@ -158,7 +143,7 @@ ol.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:22
 .copy.done .ok{display:block}
 .copy.done .cp{display:none}
 
-/* ---------- 表 ---------- */
+/* 表 */
 .tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:var(--r-md)}
 table{border-collapse:collapse;font-size:13px;line-height:1.6;width:100%;min-width:440px}
 th,td{text-align:left;padding:8px 12px;vertical-align:top}
@@ -166,7 +151,7 @@ tr+tr td{border-top:1px solid var(--line)}
 th{font-size:11.5px;font-weight:500;color:var(--muted);background:var(--subtle);border-bottom:1px solid var(--line)}
 td:first-child{font-weight:500;white-space:nowrap}
 
-/* ---------- 保存のしかた（手順の図） ---------- */
+/* 保存のしかた */
 .flow{margin:12px 0 16px;padding:18px 14px 14px;background:var(--subtle);border-radius:var(--r-lg)}
 .flow-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:8px}
 .flow-step{position:relative;margin:0;background:var(--surface);border-radius:16px;min-height:150px;
@@ -175,22 +160,19 @@ td:first-child{font-weight:500;white-space:nowrap}
   font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1;flex-shrink:0}
 .flow-icon{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
 .flow-icon svg{width:44px;height:44px;fill:none;stroke:var(--fg);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-/* 灰色の丸の中にアイコン（「…」や X の「共有する」） */
 .flow-icon.dots,.flow-icon.circle{background:var(--subtle)}
 .flow-icon.dots svg{width:30px;height:30px}
 .flow-icon.circle svg{width:28px;height:28px}
 .flow .fill{fill:var(--fg);stroke:none}
-/* ③ のショートカット名 */
 .flow-pill{display:inline-flex;align-items:center;gap:5px;background:var(--pink-100);border:2.5px solid var(--accent);border-radius:10px;
   padding:6px 8px;font-size:12.5px;font-weight:500;white-space:nowrap;line-height:1.2}
 .flow-pill svg{width:18px;height:18px;flex-shrink:0}
-.flow-pills{display:flex;flex-direction:column;align-items:center;gap:2px}   /* 「または」で2つ並べるとき（TikTok） */
+.flow-pills{display:flex;flex-direction:column;align-items:center;gap:2px}
 .flow-or{font-size:10.5px;color:var(--muted);line-height:1.2}
 .flow-label{font-weight:700;font-size:13px;line-height:1.3;white-space:nowrap}
 .flow-arrow{margin:0;align-self:center;color:var(--accent);font-weight:700;font-size:20px;line-height:1}
 .flow figcaption{margin-top:12px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
 .flow figcaption b{color:var(--fg)}
-/* スマホ：縦に並べる */
 @media (max-width:560px){
   .flow{padding:12px 12px 10px}
   .flow-row{grid-template-columns:1fr;gap:4px}
@@ -202,14 +184,14 @@ td:first-child{font-weight:500;white-space:nowrap}
   .flow-arrow{justify-self:center;transform:rotate(90deg);font-size:14px}
 }
 
-/* ---------- 説明用のスクリーンショット ---------- */
+/* 説明用のスクリーンショット */
 .shot{margin:10px 0 12px}
 .shot img{display:block;width:100%;max-width:360px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--subtle)}
 
-/* ---------- フッター ---------- */
+/* フッター */
 footer{margin-top:40px;color:var(--muted);font-size:11.5px;text-align:center}
 
-/* ---------- コピーしたときのお知らせ ---------- */
+/* コピーしたときのお知らせ */
 .toaster{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;pointer-events:none}
 .toast{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--r-md);background:var(--surface);color:var(--fg);border:1px solid var(--line);
   box-shadow:var(--shadow);font-size:14px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(12px) scale(.98);
@@ -217,5 +199,23 @@ footer{margin-top:40px;color:var(--muted);font-size:11.5px;text-align:center}
 .toast.show{opacity:1;transform:none}
 .toast .i{color:var(--accent)}
 
-/* 動きを減らす設定の人にはアニメーションを止める */
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:0s!important}}
+
+/* 更新のお知らせ */
+.chip.new{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-fg);font-weight:700}
+.news{margin-top:16px;padding:8px 12px 6px;border:1px solid oklch(90% 0.004 330);border-radius:var(--r-md);background:oklch(97.5% 0.002 330);font-size:13px;line-height:1.5}
+.news-head{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-weight:700}
+.news-head .i{width:17px;height:17px}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{margin:0}
+.news-list li+li{border-top:1px solid oklch(92% 0.004 330)}
+.news-list a{display:flex;align-items:center;gap:10px;padding:6px 0;color:var(--fg);text-decoration:none}
+.news-date{flex-shrink:0;font-weight:700;font-variant-numeric:tabular-nums}
+.news-text{flex:1;min-width:0}
+.news-go{flex-shrink:0;color:var(--muted);transform:rotate(-90deg)}
+@media (hover:hover){.news-list a:hover .news-text{text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:3px}}
+.news-old{border-top:1px solid oklch(92% 0.004 330)}
+.news-old summary{cursor:pointer;padding:6px 0;color:var(--muted);font-size:12px;list-style-position:inside}
+.note.update{background:var(--pink-50);color:var(--fg);border-color:var(--pink-200)}
+.note.update .i{color:var(--accent-strong)}
+.note.update ul{margin:4px 0 6px}
