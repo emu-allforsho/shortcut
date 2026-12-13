@@ -132,6 +132,7 @@ CONFIG = {
 CONFIG.update(read_json(os.path.join(CONF_DIR, "card.json")))
 
 UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+IOS_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
 IG_APP_ID = "936619743392459"
 TWEMOJI = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/72x72/{}.png"
 JST = timezone(timedelta(hours=9))
@@ -148,12 +149,57 @@ class Fail(Exception):
     pass
 
 
-def http(url, headers=None, timeout=20):
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+NO_REDIRECT = urllib.request.build_opener(NoRedirect)
+
+
+def http(url, headers=None, timeout=20, follow=True):
     h = {"User-Agent": UA}
     h.update(headers or {})
     req = urllib.request.Request(url, headers=h)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    try:
+        r = (urllib.request.urlopen if follow else NO_REDIRECT.open)(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        if not follow and 300 <= e.code < 400:
+            keep_cookies(e.headers)
+            return e.code, e.headers.get("Location") or "", b""
+        raise
+    with r:
+        keep_cookies(r.headers)
         return r.status, r.geturl(), r.read()
+
+
+def keep_cookies(hdrs):
+    try:
+        lst = hdrs.get_all("Set-Cookie") or []
+    except Exception:
+        return
+    if not lst:
+        return
+    jar = cookie_jar()
+    if not jar:
+        return
+    changed = False
+    for sc in lst:
+        first = sc.split(";")[0]
+        k, _, v = first.partition("=")
+        k, v = k.strip(), v.strip()
+        if not k or not v or v == '""' or re.search(r"max-age=0|expires=thu, 01[ -]jan[ -]1970", sc, re.I):
+            continue
+        if jar.get(k) != v:
+            jar[k] = v
+            changed = True
+    if changed:
+        try:
+            with open(COOKIE_FILE, "w", encoding="utf-8") as f:
+                f.write("; ".join(f"{k}={x}" for k, x in jar.items()) + "\n")
+            os.chmod(COOKIE_FILE, 0o600)
+        except Exception:
+            pass
 
 
 def cookie_jar():
@@ -333,11 +379,51 @@ def parse_embed(text):
 
 
 def fetch_embed(code):
+    last = None
+    for ua in (IOS_UA, UA):
+        for kind in ("embed/captioned/", "embed/"):
+            try:
+                _, _, body = http(f"https://www.instagram.com/p/{code}/{kind}", {"User-Agent": ua, "Accept": "text/html", "Accept-Language": "ja-JP,ja;q=0.9"})
+                text = body.decode("utf-8", "replace")
+                got = parse_embed(text)
+                if DEBUG:
+                    print(f"（embed {kind} {'iPhone' if ua == IOS_UA else 'Android'}: {len(text)}文字, 画像{'あり' if got.get('image') else 'なし'}）")
+                if got.get("image"):
+                    return got, None
+                last = last or got
+            except Exception as e:
+                if DEBUG:
+                    print(f"（embed {kind} の取得に失敗: {e}）")
+    return last or {}, "埋め込みページに画像がありません"
+
+
+def fetch_page(code):
+    c = cookie_header()
     try:
-        _, _, body = http(f"https://www.instagram.com/p/{code}/embed/captioned/")
-        return parse_embed(body.decode("utf-8", "replace"))
-    except Exception:
+        _, _, body = http(f"https://www.instagram.com/p/{code}/", {"User-Agent": IOS_UA, "Accept": "text/html", "Accept-Language": "ja-JP,ja;q=0.9", "Cookie": c or ""})
+    except Exception as e:
+        if DEBUG:
+            print(f"（投稿ページの取得に失敗: {e}）")
         return {}
+    text = body.decode("utf-8", "replace")
+    meta = {}
+    for m in re.finditer(r'<meta[^>]+(?:property|name)="(og:[a-z:]+)"[^>]+content="([^"]*)"', text):
+        meta.setdefault(m.group(1), html.unescape(m.group(2)))
+    out = {}
+    if meta.get("og:image"):
+        out["image"] = meta["og:image"]
+    t = meta.get("og:title") or ""
+    m = re.match(r"^(.*?) on Instagram|^(.*?)さんのInstagram", t)
+    m2 = re.search(r"\(@([A-Za-z0-9._]+)\)", t) or re.search(r'"username":"([A-Za-z0-9._]+)"', text)
+    if m2:
+        out["username"] = m2.group(1)
+    d = meta.get("og:description") or ""
+    m3 = re.search(r'[:：]\s*[「"“](.*)[」"”]\s*$', d, re.S)
+    if m3:
+        out["caption"] = m3.group(1)
+    if DEBUG:
+        print(f"（投稿ページ: {len(text)}文字, 画像{'あり' if out.get('image') else 'なし'}）")
+    return out
 
 
 def best_candidate(node):
@@ -402,7 +488,12 @@ INFO_SOURCES = [
         "X-IG-App-ID": IG_APP_ID,
         "X-Requested-With": "XMLHttpRequest",
         "X-ASBD-ID": "129477",
-        "Accept": "*/*",
+        "X-IG-WWW-Claim": "0",
+        "Accept": "application/json",
+        "Accept-Language": "ja-JP,ja;q=0.9",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-Mode": "cors",
+        "Sec-Fetch-Dest": "empty",
         "Referer": "https://www.instagram.com/",
     }),
 ]
@@ -421,11 +512,26 @@ def fetch_info(code):
             csrf = cookie_jar().get("csrftoken")
             if csrf and "www." in url:
                 h["X-CSRFToken"] = csrf
-            _, _, body = http(url.format(mid), h)
+            try:
+                st, loc, body = http(url.format(mid), h, follow=False)
+            except urllib.error.HTTPError as e:
+                if e.code == 429:
+                    raise Exception("Instagramの回数制限（429）。しばらくおいてから試してください")
+                if e.code in (401, 403):
+                    raise Exception(f"ログインが無効です（{e.code}）。igsave --login で登録し直してください")
+                raise Exception(f"取得に失敗しました（{e.code}）")
+            if 300 <= st < 400:
+                if re.search(r"challenge|checkpoint|suspended", loc):
+                    raise Exception("Instagramから本人確認を求められています。ブラウザでInstagramを開いて確認を済ませてください")
+                raise Exception(f"ログインが無効です（{st} → {loc[:60]}）。igsave --login で登録し直してください")
             raw = body.decode("utf-8", "replace")
-            j = json.loads(raw)
+            try:
+                j = json.loads(raw)
+            except Exception:
+                head = re.sub(r"\s+", " ", raw[:120])
+                raise Exception(f"想定外の応答です（{st}, {len(raw)}文字: {head}）")
             if j.get("require_login"):
-                raise Exception("ログイン切れ")
+                raise Exception("ログイン切れ。igsave --login で登録し直してください")
             if DEBUG:
                 it = (j.get("items") or [{}])[0]
                 print(f"— API の数値項目（{name}）—")
@@ -445,13 +551,17 @@ def fetch_info(code):
 
 
 def fetch_post(code):
-    post = fetch_embed(code)
+    post, eerr = fetch_embed(code)
     info, err = fetch_info(code)
     for k, v in info.items():
         if v is not None:
             post[k] = v
     if not post.get("image"):
-        raise Fail("投稿データを取得できませんでした（非公開・削除済み・埋め込み不可の可能性）" + (f"\n詳細: {err}" if err else ""))
+        for k, v in fetch_page(code).items():
+            if v and not post.get(k):
+                post[k] = v
+    if not post.get("image"):
+        raise Fail("投稿データを取得できませんでした（非公開・削除済み・埋め込み不可の可能性）" + (f"\n詳細: {err}" if err else "") + "\n（igcard URL --debug で詳しい状況を表示できます）")
     return post, err
 
 
