@@ -243,15 +243,65 @@ def find_url(text):
     return m.group(0) if m else None
 
 
+POST_RE = re.compile(r"instagram\.com/(?:[^/?#]+/)?(?:p|reels?|tv)/([A-Za-z0-9_-]+)")
+BODY_RES = [
+    re.compile(r'<meta[^>]+property="og:url"[^>]+content="[^"]*?/(?:p|reels?|tv)/([A-Za-z0-9_-]+)'),
+    re.compile(r'<link[^>]+rel="canonical"[^>]+href="[^"]*?/(?:p|reels?|tv)/([A-Za-z0-9_-]+)'),
+    re.compile(r'instagram\.com\\?/(?:p|reels?|tv)\\?/([A-Za-z0-9_-]{6,})'),
+    re.compile(r'"shortcode"\s*:\s*"([A-Za-z0-9_-]{6,})"'),
+]
+
+
+def code_in_url(u):
+    u = urllib.parse.unquote(urllib.parse.unquote(u or ""))
+    m = POST_RE.search(u) or re.search(r"[?&]next=/(?:[^/?#&]+/)?(?:p|reels?|tv)/([A-Za-z0-9_-]+)", u)
+    return m.group(1) if m else None
+
+
+def resolve_share(url):
+    tries = []
+    c = cookie_header()
+    for ua in (IOS_UA, UA):
+        for ck in ([c] if c else []) + [None]:
+            tries.append((ua, ck))
+    last = ""
+    for ua, ck in tries:
+        cur = url
+        for _ in range(6):
+            h = {"User-Agent": ua, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "ja-JP,ja;q=0.9"}
+            if ck:
+                h["Cookie"] = ck
+            try:
+                st, loc, body = http(cur, h, follow=False)
+            except Exception as e:
+                last = str(e)
+                break
+            if 300 <= st < 400 and loc:
+                cur = urllib.parse.urljoin(cur, loc)
+                code = code_in_url(cur)
+                if DEBUG:
+                    print(f"（共有リンク → {cur[:100]}）")
+                if code:
+                    return code
+                continue
+            text = body.decode("utf-8", "replace")
+            for rx in BODY_RES:
+                m = rx.search(text)
+                if m:
+                    if DEBUG:
+                        print(f"（共有リンクのページから投稿を特定: {m.group(1)}）")
+                    return m.group(1)
+            last = f"{st}, {len(text)}文字"
+            if DEBUG:
+                print(f"（共有リンクのページに投稿が見つかりません: {last}）")
+            break
+    raise Fail("共有リンクから投稿を特定できませんでした" + (f"（{last}）" if last else "") + "\nInstagramアプリで「リンクをコピー」したURLか、ブラウザで開いたときのURLで試してください")
+
+
 def resolve_code(url):
-    p = urllib.parse.urlparse(url)
-    if p.path.startswith("/share/"):
-        try:
-            _, final, _ = http(url, {"Cookie": cookie_header() or ""})
-            url = final
-        except Exception as e:
-            raise Fail("共有リンクを開けませんでした: " + str(e))
-    m = re.search(r"instagram\.com/(?:[^/?#]+/)?(?:p|reels?|tv)/([A-Za-z0-9_-]+)", url)
+    if urllib.parse.urlparse(url).path.startswith("/share/"):
+        return resolve_share(url)
+    m = POST_RE.search(url)
     if not m:
         raise Fail("投稿のURLではありません（ストーリーやプロフィールは画像化できません）: " + url)
     return m.group(1)
